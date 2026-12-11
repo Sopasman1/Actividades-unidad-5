@@ -1,0 +1,14 @@
+D:\Actividades unidad 5\05-csharp-dotnet\Client\bin\Debug\net10.0\TechStore.CSharp.Client.exe
+D:\Actividades unidad 5\05-csharp-dotnet\Client\bin\Debug\net10.0\TechStore.CSharp.Client.deps.json
+D:\Actividades unidad 5\05-csharp-dotnet\Client\bin\Debug\net10.0\TechStore.CSharp.Client.runtimeconfig.json
+D:\Actividades unidad 5\05-csharp-dotnet\Client\bin\Debug\net10.0\TechStore.CSharp.Client.dll
+D:\Actividades unidad 5\05-csharp-dotnet\Client\bin\Debug\net10.0\TechStore.CSharp.Client.pdb
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.AssemblyInfoInputs.cache
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.AssemblyInfo.cs
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.csproj.CoreCompileInputs.cache
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.dll
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\refint\TechStore.CSharp.Client.dll
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.pdb
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\TechStore.CSharp.Client.genruntimeconfig.cache
+D:\Actividades unidad 5\05-csharp-dotnet\Client\obj\Debug\net10.0\ref\TechStore.CSharp.Client.dll

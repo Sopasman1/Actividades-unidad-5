@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "TechStore Web Services (REST + SOAP - 6 Lenguajes)",
+    "description": "Colección Postman para probar los servicios RESTful (JSON + JWT) y SOAP (XML + WSDL) de la práctica Unidad 5. Cambie la variable baseUrl según el lenguaje (8081 Java, 8083 Python, 8085 PHP, 8086 Ruby, 8087 C#, 8088 VB.NET).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8087" },
+    { "key": "soapUrl", "value": "http://localhost:8087/soap" },
+    { "key": "jwtToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "RESTful API",
+      "item": [
+        {
+          "name": "1. Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/health"
+          }
+        },
+        {
+          "name": "2. Login (admin) - Obtener JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) { pm.collectionVariables.set('jwtToken', data.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "3. GET Listar Productos",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/v1/productos"
+          }
+        },
+        {
+          "name": "4. POST Crear Producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"MON-4K-27\",\"nombre\":\"Monitor 4K 27 pulgadas\",\"categoria\":\"Monitores\",\"precio\":7499.50,\"stock\":8}"
+            },
+            "url": "{{baseUrl}}/api/v1/productos"
+          }
+        },
+        {
+          "name": "5. PUT Reemplazar Producto (ID 4)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"MON-4K-27-PRO\",\"nombre\":\"Monitor 4K 27 Pro HDR\",\"categoria\":\"Monitores\",\"precio\":8299.00,\"stock\":10}"
+            },
+            "url": "{{baseUrl}}/api/v1/productos/4"
+          }
+        },
+        {
+          "name": "6. PATCH Actualizar Stock/Precio (ID 4)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"precio\":7999.00,\"stock\":15}"
+            },
+            "url": "{{baseUrl}}/api/v1/productos/4"
+          }
+        },
+        {
+          "name": "7. DELETE Eliminar Producto (ID 4)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/v1/productos/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP Service",
+      "item": [
+        {
+          "name": "1. Obtener Contrato WSDL",
+          "request": {
+            "method": "GET",
+            "url": "{{soapUrl}}?wsdl"
+          }
+        },
+        {
+          "name": "2. SOAP ConsultarStock",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "\"http://techstore.example.com/soap/inventario/ConsultarStock\"" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:inv=\"http://techstore.example.com/soap/inventario\">\n  <soapenv:Header>\n    <inv:AuthHeader>\n      <inv:ApiKey>SOAP-SECRET-KEY-2026</inv:ApiKey>\n      <inv:Usuario>admin</inv:Usuario>\n    </inv:AuthHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <inv:ConsultarStockRequest>\n      <inv:productoId>1</inv:productoId>\n    </inv:ConsultarStockRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "3. SOAP CalcularCotizacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "\"http://techstore.example.com/soap/inventario/CalcularCotizacion\"" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:inv=\"http://techstore.example.com/soap/inventario\">\n  <soapenv:Header>\n    <inv:AuthHeader>\n      <inv:ApiKey>SOAP-SECRET-KEY-2026</inv:ApiKey>\n      <inv:Usuario>viewer</inv:Usuario>\n    </inv:AuthHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <inv:CalcularCotizacionRequest>\n      <inv:productoId>1</inv:productoId>\n      <inv:cantidad>3</inv:cantidad>\n      <inv:tasaIva>0.16</inv:tasaIva>\n    </inv:CalcularCotizacionRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        },
+        {
+          "name": "4. SOAP RegistrarMovimientoStock",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+              { "key": "SOAPAction", "value": "\"http://techstore.example.com/soap/inventario/RegistrarMovimientoStock\"" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:inv=\"http://techstore.example.com/soap/inventario\">\n  <soapenv:Header>\n    <inv:AuthHeader>\n      <inv:ApiKey>SOAP-SECRET-KEY-2026</inv:ApiKey>\n      <inv:Usuario>admin</inv:Usuario>\n    </inv:AuthHeader>\n  </soapenv:Header>\n  <soapenv:Body>\n    <inv:RegistrarMovimientoStockRequest>\n      <inv:productoId>1</inv:productoId>\n      <inv:deltaCantidad>-2</inv:deltaCantidad>\n      <inv:motivo>Venta mostrador #1042</inv:motivo>\n    </inv:RegistrarMovimientoStockRequest>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            },
+            "url": "{{soapUrl}}"
+          }
+        }
+      ]
+    }
+  ]
+}

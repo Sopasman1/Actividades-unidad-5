@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://techstore.example.com/soap/inventario"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://techstore.example.com/soap/inventario"
+             name="InventarioSoapService">
+
+  <types>
+    <xsd:schema targetNamespace="http://techstore.example.com/soap/inventario" elementFormDefault="qualified">
+      <!-- Header de autenticación SOAP -->
+      <xsd:element name="AuthHeader">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ApiKey" type="xsd:string"/>
+            <xsd:element name="Usuario" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Operación 1: ConsultarStock -->
+      <xsd:element name="ConsultarStockRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultarStockResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+            <xsd:element name="sku" type="xsd:string"/>
+            <xsd:element name="nombre" type="xsd:string"/>
+            <xsd:element name="precioUnitario" type="xsd:decimal"/>
+            <xsd:element name="stockDisponible" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Operación 2: CalcularCotizacion -->
+      <xsd:element name="CalcularCotizacionRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+            <xsd:element name="cantidad" type="xsd:int"/>
+            <xsd:element name="tasaIva" type="xsd:decimal"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CalcularCotizacionResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+            <xsd:element name="nombre" type="xsd:string"/>
+            <xsd:element name="cantidad" type="xsd:int"/>
+            <xsd:element name="subtotal" type="xsd:decimal"/>
+            <xsd:element name="iva" type="xsd:decimal"/>
+            <xsd:element name="total" type="xsd:decimal"/>
+            <xsd:element name="stockSuficiente" type="xsd:boolean"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Operación 3: RegistrarMovimientoStock -->
+      <xsd:element name="RegistrarMovimientoStockRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+            <xsd:element name="deltaCantidad" type="xsd:int"/>
+            <xsd:element name="motivo" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="RegistrarMovimientoStockResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="productoId" type="xsd:int"/>
+            <xsd:element name="stockAnterior" type="xsd:int"/>
+            <xsd:element name="stockNuevo" type="xsd:int"/>
+            <xsd:element name="motivo" type="xsd:string"/>
+            <xsd:element name="estado" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="AuthHeaderMessage">
+    <part name="header" element="tns:AuthHeader"/>
+  </message>
+  <message name="ConsultarStockInput">
+    <part name="parameters" element="tns:ConsultarStockRequest"/>
+  </message>
+  <message name="ConsultarStockOutput">
+    <part name="parameters" element="tns:ConsultarStockResponse"/>
+  </message>
+  <message name="CalcularCotizacionInput">
+    <part name="parameters" element="tns:CalcularCotizacionRequest"/>
+  </message>
+  <message name="CalcularCotizacionOutput">
+    <part name="parameters" element="tns:CalcularCotizacionResponse"/>
+  </message>
+  <message name="RegistrarMovimientoStockInput">
+    <part name="parameters" element="tns:RegistrarMovimientoStockRequest"/>
+  </message>
+  <message name="RegistrarMovimientoStockOutput">
+    <part name="parameters" element="tns:RegistrarMovimientoStockResponse"/>
+  </message>
+
+  <portType name="InventarioSoapPortType">
+    <operation name="ConsultarStock">
+      <input message="tns:ConsultarStockInput"/>
+      <output message="tns:ConsultarStockOutput"/>
+    </operation>
+    <operation name="CalcularCotizacion">
+      <input message="tns:CalcularCotizacionInput"/>
+      <output message="tns:CalcularCotizacionOutput"/>
+    </operation>
+    <operation name="RegistrarMovimientoStock">
+      <input message="tns:RegistrarMovimientoStockInput"/>
+      <output message="tns:RegistrarMovimientoStockOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="InventarioSoapBinding" type="tns:InventarioSoapPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="ConsultarStock">
+      <soap:operation soapAction="http://techstore.example.com/soap/inventario/ConsultarStock"/>
+      <input>
+        <soap:header message="tns:AuthHeaderMessage" part="header" use="literal"/>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="CalcularCotizacion">
+      <soap:operation soapAction="http://techstore.example.com/soap/inventario/CalcularCotizacion"/>
+      <input>
+        <soap:header message="tns:AuthHeaderMessage" part="header" use="literal"/>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="RegistrarMovimientoStock">
+      <soap:operation soapAction="http://techstore.example.com/soap/inventario/RegistrarMovimientoStock"/>
+      <input>
+        <soap:header message="tns:AuthHeaderMessage" part="header" use="literal"/>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="InventarioSoapService">
+    <port name="InventarioSoapPort" binding="tns:InventarioSoapBinding">
+      <soap:address location="http://localhost:8087/soap"/>
+    </port>
+  </service>
+</definitions>

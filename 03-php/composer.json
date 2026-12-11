@@ -1,0 +1,11 @@
+{
+  "name": "techstore/php-webservices",
+  "description": "Servicios web RESTful (Slim 4) y SOAP (ext-soap) en PHP",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-soap": "*",
+    "slim/slim": "^4.13",
+    "slim/psr7": "^1.6"
+  }
+}

@@ -1,0 +1,300 @@
+openapi: 3.0.3
+info:
+  title: TechStore Inventory API (RESTful)
+  version: 1.0.0
+  description: >
+    API RESTful multi-lenguaje para la gestión de inventario de productos TechStore.
+    Implementada de forma homogénea en Java, Python, PHP, Ruby, C# (.NET) y Visual Basic .NET.
+  contact:
+    name: Práctica Unidad 5 - Servicios Web
+servers:
+  - url: http://localhost:8081
+    description: Java (JAX-RS / Jersey + Grizzly)
+  - url: http://localhost:8083
+    description: Python (FastAPI + Uvicorn)
+  - url: http://localhost:8085
+    description: PHP (Slim 4)
+  - url: http://localhost:8086
+    description: Ruby (Sinatra)
+  - url: http://localhost:8087
+    description: C# / .NET (ASP.NET Core)
+  - url: http://localhost:8088
+    description: Visual Basic .NET (ASP.NET Core)
+
+tags:
+  - name: Salud
+    description: Estado del servicio
+  - name: Autenticación
+    description: Generación de tokens JWT Bearer
+  - name: Productos
+    description: Operaciones CRUD sobre el inventario
+
+paths:
+  /api/v1/health:
+    get:
+      tags: [Salud]
+      summary: Verifica el estado del servicio
+      responses:
+        '200':
+          description: Servicio operativo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: techstore-api
+                  language:
+                    type: string
+                    example: C# (.NET)
+
+  /api/v1/auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Autentica un usuario y retorna un token JWT Bearer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Autenticación exitosa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciales inválidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/productos:
+    get:
+      tags: [Productos]
+      summary: Lista todos los productos del inventario
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: categoria
+          in: query
+          required: false
+          description: Filtrar productos por categoría (case-insensitive)
+          schema:
+            type: string
+            example: Computo
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '401':
+          description: Token faltante o inválido
+    post:
+      tags: [Productos]
+      summary: Crea un nuevo producto (requiere rol admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoInput'
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: Datos inválidos
+        '401':
+          description: No autenticado
+        '403':
+          description: Permisos insuficientes (requiere rol admin)
+
+  /api/v1/productos/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          example: 1
+    get:
+      tags: [Productos]
+      summary: Obtiene un producto por su ID
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '404':
+          description: Producto no encontrado
+    put:
+      tags: [Productos]
+      summary: Reemplaza completamente un producto existente (requiere rol admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoInput'
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '403':
+          description: Requiere rol admin
+        '404':
+          description: Producto no encontrado
+    patch:
+      tags: [Productos]
+      summary: Actualiza parcialmente un producto (requiere rol admin)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoPatch'
+      responses:
+        '200':
+          description: Producto actualizado parcialmente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '403':
+          description: Requiere rol admin
+        '404':
+          description: Producto no encontrado
+    delete:
+      tags: [Productos]
+      summary: Elimina un producto por su ID (requiere rol admin)
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Producto eliminado correctamente
+        '403':
+          description: Requiere rol admin
+        '404':
+          description: Producto no encontrado
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token JWT HS256 obtenido en POST /api/v1/auth/login
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: admin
+        password:
+          type: string
+          example: admin123
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        role:
+          type: string
+          example: admin
+        expiresIn:
+          type: integer
+          example: 3600
+    Producto:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        sku:
+          type: string
+          example: LAP-PRO-15
+        nombre:
+          type: string
+          example: Laptop Pro 15
+        categoria:
+          type: string
+          example: Computo
+        precio:
+          type: number
+          format: double
+          example: 18500.00
+        stock:
+          type: integer
+          example: 12
+    ProductoInput:
+      type: object
+      required: [sku, nombre, categoria, precio, stock]
+      properties:
+        sku:
+          type: string
+          example: MON-4K-27
+        nombre:
+          type: string
+          example: Monitor 4K 27 pulgadas
+        categoria:
+          type: string
+          example: Monitores
+        precio:
+          type: number
+          format: double
+          example: 7499.50
+        stock:
+          type: integer
+          example: 8
+    ProductoPatch:
+      type: object
+      properties:
+        nombre:
+          type: string
+        categoria:
+          type: string
+        precio:
+          type: number
+          format: double
+        stock:
+          type: integer
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Credenciales inválidas

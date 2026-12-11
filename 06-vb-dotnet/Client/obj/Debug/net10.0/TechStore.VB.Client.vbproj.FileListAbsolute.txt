@@ -1,0 +1,14 @@
+D:\Actividades unidad 5\06-vb-dotnet\Client\bin\Debug\net10.0\TechStore.VB.Client.exe
+D:\Actividades unidad 5\06-vb-dotnet\Client\bin\Debug\net10.0\TechStore.VB.Client.deps.json
+D:\Actividades unidad 5\06-vb-dotnet\Client\bin\Debug\net10.0\TechStore.VB.Client.runtimeconfig.json
+D:\Actividades unidad 5\06-vb-dotnet\Client\bin\Debug\net10.0\TechStore.VB.Client.dll
+D:\Actividades unidad 5\06-vb-dotnet\Client\bin\Debug\net10.0\TechStore.VB.Client.pdb
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.AssemblyInfoInputs.cache
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.AssemblyInfo.vb
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.vbproj.CoreCompileInputs.cache
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.dll
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\refint\TechStore.VB.Client.dll
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.pdb
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\TechStore.VB.Client.genruntimeconfig.cache
+D:\Actividades unidad 5\06-vb-dotnet\Client\obj\Debug\net10.0\ref\TechStore.VB.Client.dll

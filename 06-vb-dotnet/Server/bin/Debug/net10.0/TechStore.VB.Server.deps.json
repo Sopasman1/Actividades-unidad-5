@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "TechStore.VB.Server/1.0.0": {
+        "runtime": {
+          "TechStore.VB.Server.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TechStore.VB.Server/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
